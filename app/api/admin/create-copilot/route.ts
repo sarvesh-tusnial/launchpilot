@@ -134,7 +134,7 @@ Generate a personalised program overview. Return ONLY valid JSON, no markdown, n
 }`
 
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-5-6',
     max_tokens: 2000,
     messages: [{ role: 'user', content: prompt }],
   })
@@ -181,7 +181,7 @@ Return ONLY JSON:
 }`
 
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-5-6',
     max_tokens: 2000,
     messages: [{ role: 'user', content: prompt }],
   })

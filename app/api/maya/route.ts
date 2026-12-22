@@ -212,7 +212,7 @@ ABSOLUTE RULES:
     }))
 
     const stream = await anthropic.messages.stream({
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-5-6',
       max_tokens: 2000,
       system: bubblerPrompt,
       messages: claudeMessages,
@@ -382,7 +382,7 @@ ABSOLUTE RULES:
 
     const claudeMessagesCp = messages.map((m: any) => ({ role: m.role as 'user' | 'assistant', content: m.content }))
     const streamCp = await anthropic.messages.stream({
-      model: 'claude-sonnet-4-5', max_tokens: 2000,
+      model: 'claude-sonnet-5-6', max_tokens: 2000,
       system: cpSystemPrompt, messages: claudeMessagesCp,
     })
     const encoderCp = new TextEncoder()
@@ -626,7 +626,7 @@ CURRENT SESSION CONTEXT: ${sessionContext || 'General launch coaching session'}`
   }))
 
   const stream = await anthropic.messages.stream({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-5-6',
     max_tokens: 2000,
     system: systemPrompt,
     messages: claudeMessages,

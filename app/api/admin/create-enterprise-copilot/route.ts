@@ -66,7 +66,7 @@ Return ONLY JSON, no markdown:
 }`
 
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-5-6',
     max_tokens: 3000,
     messages: [{ role: 'user', content: prompt }],
   })
@@ -104,7 +104,7 @@ Return ONLY valid JSON, no markdown, no explanation:
 }`
 
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-5-6',
     max_tokens: 1200,
     messages: [{ role: 'user', content: prompt }],
   })
@@ -148,7 +148,7 @@ Return ONLY valid JSON, no markdown:
 Exactly 4 items in gaps. Re-read your description fields before responding — if any exceeds 12 words, shorten it.`
 
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-5-6',
     max_tokens: 1000,
     messages: [{ role: 'user', content: prompt }],
   })
@@ -209,7 +209,7 @@ Return ONLY valid JSON, no markdown:
 criticalAreas must have exactly 3 items.`
 
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-5-6',
     max_tokens: 800,
     messages: [{ role: 'user', content: prompt }],
   })

@@ -66,7 +66,7 @@ TEACHING STYLE:
 
   // Use streaming for real-time response
   const stream = await anthropic.messages.stream({
-    model: 'claude-sonnet-4-20250514',
+    model: 'claude-sonnet-5-6',
     max_tokens: 1000,
     system: systemPrompt,
     messages: claudeMessages,

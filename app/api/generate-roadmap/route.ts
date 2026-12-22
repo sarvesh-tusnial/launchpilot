@@ -32,7 +32,7 @@ Return ONLY valid JSON:
 }`
 
     const response = await anthropic.messages.create({
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-5-6',
       max_tokens: 1000,
       messages: [{ role: 'user', content: prompt }],
     })
