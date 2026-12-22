@@ -71,7 +71,7 @@ Return ONLY JSON, no markdown:
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '')
   const clean = text.replace(/```json|```/g, '').trim()
   return JSON.parse(clean)
 }
@@ -109,7 +109,7 @@ Return ONLY valid JSON, no markdown, no explanation:
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '')
   const clean = text.replace(/```json|```/g, '').trim()
   return JSON.parse(clean)
 }
@@ -153,7 +153,7 @@ Exactly 4 items in gaps. Re-read your description fields before responding — i
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text2 = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text2 = (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '')
   const clean2 = text2.replace(/```json|```/g, '').trim()
   const parsed = JSON.parse(clean2)
   // Safety net: truncate to ~12 words even if the model ignores the instruction.
@@ -214,7 +214,7 @@ criticalAreas must have exactly 3 items.`
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '')
   const clean = text.replace(/```json|```/g, '').trim()
   const parsed = JSON.parse(clean)
   if (parsed.criticalAreas) parsed.criticalAreas = parsed.criticalAreas.slice(0, 3)

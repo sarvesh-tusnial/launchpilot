@@ -111,7 +111,7 @@ Return ONLY valid JSON, no markdown, no special characters:
       messages: [{ role: 'user', content: prompt }],
     })
 
-    const text = res.content[0].type === 'text' ? res.content[0].text : '{}'
+    const text = (res.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '{}')
     const bc = JSON.parse(text.replace(/```json|```/g, '').trim())
 
     return NextResponse.json({ cp, tracks, bc, timeline, allMentors: ALL_MENTORS })

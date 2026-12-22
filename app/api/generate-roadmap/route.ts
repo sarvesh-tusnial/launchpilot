@@ -37,7 +37,7 @@ Return ONLY valid JSON:
       messages: [{ role: 'user', content: prompt }],
     })
 
-    const text = response.content[0].type === 'text' ? response.content[0].text : '{}'
+    const text = (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '{}')
     const parsed = JSON.parse(text.replace(/```json|```/g, '').trim())
 
     return NextResponse.json(parsed)

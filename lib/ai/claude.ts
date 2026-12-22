@@ -70,7 +70,7 @@ Return only the JSON. No markdown. No preamble.`
     system: systemPrompt,
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '')
   try {
     return JSON.parse(text.replace(/```json\n?|\n?```/g, '').trim())
   } catch {
@@ -132,7 +132,7 @@ Return only the JSON. No markdown.`
     system: `You are a rigorous PM educator. You create assessments that test REAL understanding, not memorization. Make questions that even experienced PMs find challenging.`,
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '')
   try {
     return JSON.parse(text.replace(/```json\n?|\n?```/g, '').trim())
   } catch {
@@ -182,7 +182,7 @@ Return only JSON.`
     system: `You are a rigorous evaluator. A score above 70 means PASSED. Be strict but precise. Never give empty encouragement.`,
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '')
   try {
     return JSON.parse(text.replace(/```json\n?|\n?```/g, '').trim())
   } catch {
@@ -268,7 +268,7 @@ Return only JSON.`
     system: `You are a Principal PM at a top-tier product company. You have zero tolerance for vague thinking, buzzword usage, or outputs that couldn't survive a real product review. Your feedback is surgical — specific, actionable, direct.`,
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '')
   try {
     return JSON.parse(text.replace(/```json\n?|\n?```/g, '').trim())
   } catch {
@@ -302,5 +302,5 @@ Write a 2-sentence honest progress note. What's going well, what needs work. Be 
     system: `You are a senior PM mentor. You give honest, useful feedback. Not cheerleader feedback.`,
   })
 
-  return response.content[0].type === 'text' ? response.content[0].text : ''
+  return (response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('') || '')
 }

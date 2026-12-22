@@ -140,7 +140,7 @@ Generate a personalised program overview. Return ONLY valid JSON, no markdown, n
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('')
   const clean = text.replace(/```json|```/g, '').trim()
   const parsed = JSON.parse(clean)
 
@@ -187,7 +187,7 @@ Return ONLY JSON:
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = response.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('')
   const clean = text.replace(/```json|```/g, '').trim()
   return JSON.parse(clean)
 }
